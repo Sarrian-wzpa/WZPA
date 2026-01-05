@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WZPA White Eagle | Incident Report</title>
+  <meta name="description" content="WZPA White Eagle (#1863) incident reporting form for truck and secret mission plunders." />
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --card: #121826;
+      --text: #e6e9ef;
+      --muted: #9aa4b2;
+      --accent: #e5b100; /* eagle gold */
+      --danger: #e5533d;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, sans-serif;
+      background: linear-gradient(180deg, #0b0f14 0%, #0e1420 100%);
+      color: var(--text);
+    }
+    .container { max-width: 520px; margin: 0 auto; padding: 16px; }
+    .badge {
+      display: grid; place-items: center; margin: 16px auto 8px; width: 96px; height: 96px;
+      border-radius: 50%; background: radial-gradient(circle at 30% 30%, #2a2f3a, #121826);
+      border: 2px solid var(--accent); box-shadow: 0 10px 30px rgba(0,0,0,.4);
+    }
+    .badge span { font-weight: 800; letter-spacing: .08em; color: var(--accent); }
+    header h1 { text-align: center; font-size: 1.25rem; margin: 8px 0 4px; }
+    header p { text-align: center; color: var(--muted); margin: 0 0 16px; }
+    .card { background: var(--card); border-radius: var(--radius); padding: 16px; box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+    label { display: block; margin: 12px 0 6px; font-weight: 600; }
+    .hint { color: var(--muted); font-size: .85rem; margin-top: 4px; }
+    input[type="text"], input[type="file"] {
+      width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #273049; background: #0f1524; color: var(--text);
+    }
+    .radio-group { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 8px; }
+    .radio {
+      display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 10px;
+      background: #0f1524; border: 1px solid #273049; cursor: pointer;
+    }
+    .radio input { accent-color: var(--accent); }
+    button {
+      width: 100%; margin-top: 16px; padding: 14px; border-radius: 12px; border: none;
+      background: linear-gradient(180deg, #f1c232, #d9a400); color: #1a1a1a; font-weight: 800; font-size: 1rem;
+    }
+    footer { text-align: center; color: var(--muted); font-size: .8rem; margin: 12px 0 24px; }
+    .required { color: var(--danger); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge"><span>WZPA</span></div>
+      <h1>White Eagle — Incident Report</h1>
+      <p>Server #1863 • Report plunder incidents</p>
+    </header>
+
+    <!-- Netlify Form -->
+    <div class="card">
+      <form name="wzpa-incident" method="POST" data-netlify="true" enctype="multipart/form-data" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="wzpa-incident" />
+        <p style="display:none"><label>Don’t fill this out: <input name="bot-field" /></label></p>
+
+        <label for="your_nick">Your Nickname <span class="required">*</span></label>
+        <input id="your_nick" name="Your Nickname" type="text" placeholder="e.g. EagleOne" required />
+
+        <label for="enemy_nick">Plundered by (Nickname) <span class="required">*</span></label>
+        <input id="enemy_nick" name="Plundered By" type="text" placeholder="e.g. DarkWolf" required />
+
+        <label for="enemy_alliance">Enemy Alliance Name <span class="required">*</span></label>
+        <input id="enemy_alliance" name="Enemy Alliance" type="text" placeholder="e.g. XYZ" required />
+
+        <label>Incident Type <span class="required">*</span></label>
+        <div class="radio-group">
+          <label class="radio"><input type="radio" name="Incident Type" value="Truck Plunder" required /> Truck Plunder</label>
+          <label class="radio"><input type="radio" name="Incident Type" value="Secret Mission Plunder" required /> Secret Mission Plunder</label>
+        </div>
+
+        <label for="screenshot">Upload Screenshot <span class="required">*</span></label>
+        <input id="screenshot" name="Screenshot" type="file" accept="image/*" required />
+        <div class="hint">Clear evidence helps faster action.</div>
+
+        <button type="submit">Submit Report</button>
+      </form>
+    </div>
+
+    <footer>
+      Reports are sent to <strong>sarrianwzpa@gmail.com</strong>
+    </footer>
+  </div>
+</body>
+</html>
